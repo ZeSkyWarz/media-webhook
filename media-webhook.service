@@ -1,0 +1,14 @@
+[Unit]
+Description=Jellyfin scan webhook receiver (Radarr/Sonarr imports)
+After=network.target
+
+[Service]
+Type=simple
+# Utilisateur qui lit media-webhook.conf (chmod 640 root:<groupe>)
+User=media
+ExecStart=/usr/bin/python3 /opt/scripts/media-webhook/scan_on_import.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

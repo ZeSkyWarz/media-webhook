@@ -1,0 +1,30 @@
+# media-webhook — configuration (example values, REPLACE THEM)
+# Copy this file to `media-webhook.conf` (next to the script) or export the
+# keys as environment variables of the same name (env takes priority).
+# `media-webhook.conf` holds secrets: never commit it (chmod 640 recommended).
+
+# --- Webhook server ---
+PORT=8199
+LOG_FILE=/opt/scripts/media-webhook/webhook.log
+STATE_DIR=/opt/scripts/media-webhook
+
+# --- Jellyfin ---
+JF_BASE_URL=http://localhost:8096
+# Username/password (only used to (re)generate an API token,
+# cached in JF_TOKEN_FILE)
+JF_USER=your_username
+JF_PASS=your_password
+JF_TOKEN_FILE=/opt/scripts/media-webhook/jf_token
+
+# --- Radarr / Sonarr (API keys: Settings > General > API Key) ---
+RADARR_URL=http://localhost:7878
+RADARR_API_KEY=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+SONARR_URL=http://localhost:8989
+SONARR_API_KEY=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+# --- Discord notifications (optional) ---
+# File containing the Discord webhook URL (one line, chmod 640 recommended)
+DISCORD_URL_FILE=/opt/scripts/media-webhook/discord_webhook_url
+# Or the URL directly here:
+# DISCORD_URL=https://discord.com/api/webhooks/xxxx/yyyy
+DISCORD_USERNAME=Media Server

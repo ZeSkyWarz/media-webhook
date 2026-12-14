@@ -1,0 +1,9 @@
+# secrets et état local — ne jamais committer
+media-webhook.conf
+jf_token
+discord_webhook_url
+.movies_seen.json
+webhook.log
+*.log
+__pycache__/
+*.pyc
